@@ -2,19 +2,66 @@
 
 @theme {
   --color-primary: #E89254;
+  --color-primary-dark: #CF7233;
   --color-secondary: #8FA189;
-  --color-text-heading: #7B8E6F;
-  
-  --font-family-sans: "Inter", system-ui, -apple-system, sans-serif;
-  
+  --color-text-heading: #5C6E52;
+  --color-cream: #F9F6F0;
+  --color-ink: #2B3327;
+
+  --font-family-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-family-display: "Fraunces", Georgia, serif;
+
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
   --radius-3xl: 2rem;
 }
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  scroll-behavior: smooth;
+}
+
 @layer base {
   body {
-    @apply font-sans antialiased text-[#333333];
+    @apply font-sans antialiased text-ink bg-cream;
   }
-  
+
+  h1, h2, h3 {
+    font-family: var(--font-family-display);
+  }
+}
+
+/* Shared button & link polish */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-primary-dark);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: transform 180ms var(--ease-out), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: #bc6225;
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary {
+    transition: background-color 180ms ease;
+  }
+  .btn-primary:active,
+  .btn-primary:hover {
+    transform: none;
+  }
 }

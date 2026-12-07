@@ -1,89 +1,522 @@
 ---
-// Section 3: Transforming School Dining
+import PillarIllustration1 from "./illustrations/PillarIllustration1.astro";
+import PillarIllustration2 from "./illustrations/PillarIllustration2.astro";
+import PillarIllustration3 from "./illustrations/PillarIllustration3.astro";
+import PillarIllustration4 from "./illustrations/PillarIllustration4.astro";
+
+const pillars = [
+  {
+    title: "Menús equilibrados y adaptados a cada etapa escolar",
+    Illustration: PillarIllustration1,
+    alt: "Ilustración de menú equilibrado",
+  },
+  {
+    title: "Un equipo de cocineros y nutricionistas comprometidos",
+    Illustration: PillarIllustration2,
+    alt: "Ilustración de equipo de cocina y nutrición",
+  },
+  {
+    title: "Ingredientes frescos y de proximidad",
+    Illustration: PillarIllustration3,
+    alt: "Ilustración de ingredientes frescos de huerta",
+  },
+  {
+    title: "Metodología lúdica y educativa",
+    Illustration: PillarIllustration4,
+    alt: "Ilustración de metodología educativa",
+  },
+];
 ---
 
-<section class="py-16 md:py-24 px-4 bg-white">
+<section id="pilares" class="py-16 md:py-24 px-6 md:px-14">
   <div class="max-w-7xl mx-auto">
-    <!-- Header -->
     <h2
-      class="text-3xl md:text-4xl lg:text-5xl font-light leading-tight text-center mb-12 md:mb-16 text-text-heading leading-relaxed max-w-5xl mx-auto"
+      class="text-3xl md:text-4xl lg:text-5xl font-light leading-tight text-center mb-12 md:mb-16 text-text-heading max-w-4xl mx-auto"
     >
       Transformamos el comedor escolar en una experiencia de sabores y salud.
     </h2>
 
-    <!-- Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-      <!-- Card 1: Balanced Menus -->
-      <div
-        class="bg-primary rounded-3xl p-8 flex flex-col items-center text-center"
-      >
-        <h3
-          class="text-white text-xl md:text-2xl font-light leading-tight mb-8 leading-relaxed"
-        >
-          Menús equilibrados y adaptados a cada etapa escolar
-        </h3>
-        <div class="mt-auto">
-          <img
-            src="/images/ilustraciones-01.svg"
-            alt="ilustración 1"
-            width="200"
-          />
-        </div>
-      </div>
-
-      <!-- Card 2: Professional Team -->
-      <div
-        class="bg-primary rounded-3xl p-8 flex flex-col items-center text-center"
-      >
-        <h3
-          class="text-white text-xl md:text-2xl font-light leading-tight mb-8"
-        >
-          Un equipo de cocineros y nutricionistas comprometidos
-        </h3>
-        <div class="mt-auto">
-          <img
-            src="/images/ilustraciones-02.svg"
-            alt="ilustración 2"
-            width="200"
-          />
-        </div>
-      </div>
-
-      <!-- Card 3: Fresh Ingredients -->
-      <div
-        class="bg-primary rounded-3xl p-8 flex flex-col items-center text-center"
-      >
-        <h3
-          class="text-white text-xl md:text-2xl font-light leading-tight mb-8 leading-relaxed"
-        >
-          Ingredientes frescos y de proximidad
-        </h3>
-        <div class="mt-auto">
-          <img
-            src="/images/ilustraciones-03.svg"
-            alt="ilustración 3"
-            width="200"
-          />
-        </div>
-      </div>
-
-      <!-- Card 4: Educational Methodology -->
-      <div
-        class="bg-primary rounded-3xl p-8 flex flex-col items-center text-center"
-      >
-        <h3
-          class="text-white text-xl md:text-2xl font-light leading-tight mb-8 leading-relaxed"
-        >
-          Metodología lúdica y educativa
-        </h3>
-        <div class="mt-auto">
-          <img
-            src="/images/ilustraciones-04.svg"
-            alt="ilustración 4"
-            width="200"
-          />
-        </div>
-      </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+      {
+        pillars.map(({ title, Illustration, alt }) => (
+          <article class="pillar-card bg-primary-dark rounded-3xl p-8 flex flex-col items-center text-center shadow-sm">
+            <h3 class="text-white text-xl font-normal leading-snug mb-8">
+              {title}
+            </h3>
+            <div class="mt-auto pt-2">
+              <Illustration
+                class="pillar-illustration w-44 h-44"
+                ariaLabel={alt}
+              />
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
+
+<style>
+  .pillar-card :global(.cls-1) {
+    fill: #8b9f80;
+  }
+
+  .pillar-card :global(.cls-2) {
+    fill: #fcfcfb;
+  }
+
+  .pillar-card :global(.cls-stroke) {
+    fill: none;
+    stroke: #8b9f80;
+    stroke-width: 5.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pillar-card :global(.cls-2-outlined) {
+    fill: #fcfcfb;
+    stroke: #8b9f80;
+    stroke-width: 10.8px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
+  }
+
+  .pillar-card :global(.pillar-illustration) {
+    overflow: visible;
+    transition: transform 260ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  /* Shared transform setup for animated SVG parts */
+  .pillar-card :global(.illus-head),
+  .pillar-card :global(.illus-eyes),
+  .pillar-card :global(.illus-mouth),
+  .pillar-card :global(.illus-pizza-arms),
+  .pillar-card :global(.illus-straw),
+  .pillar-card :global(.illus-flame),
+  .pillar-card :global(.illus-spark),
+  .pillar-card :global(.illus-tongs),
+  .pillar-card :global(.illus-pan),
+  .pillar-card :global(.illus-frosting-spin),
+  .pillar-card :global(.illus-spatula-hand),
+  .pillar-card :global(.illus-turntable-thumb),
+  .pillar-card :global(.illus-chopstick-rig),
+  .pillar-card :global(.illus-noodle) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* 1. Pizza & Straw origins */
+  .pillar-card :global(.pillar-svg-1 .illus-head) {
+    transform-origin: 55% 82%;
+  }
+
+  .pillar-card :global(.pillar-svg-1 .illus-pizza-arms) {
+    transform-origin: 35% 88%;
+  }
+
+  .pillar-card :global(.pillar-svg-1 .illus-straw) {
+    transform-origin: 60% 92%;
+  }
+
+  /* 2. Pan Flames origins */
+  .pillar-card :global(.pillar-svg-2 .illus-flame-left) {
+    transform-origin: 45% 100%;
+  }
+
+  .pillar-card :global(.pillar-svg-2 .illus-flame-right) {
+    transform-origin: 30% 100%;
+  }
+
+  .pillar-card :global(.pillar-svg-2 .illus-flame-core) {
+    transform-origin: 50% 100%;
+  }
+
+  .pillar-card :global(.pillar-svg-2 .illus-spark) {
+    opacity: 0;
+  }
+
+  .pillar-card :global(.pillar-svg-2 .illus-tongs) {
+    transform-origin: 25% 15%;
+  }
+
+  /* 3. Spinning Cake origins */
+  .pillar-card :global(.pillar-svg-3 .illus-frosting-spin) {
+    transform-box: view-box;
+  }
+
+  .pillar-card :global(.pillar-svg-3 .illus-spatula-hand) {
+    transform-origin: 20% 30%;
+  }
+
+  /* 4. Noodles & Chopstick origins */
+  .pillar-card :global(.pillar-svg-4 .illus-head) {
+    transform-origin: 50% 85%;
+  }
+
+  .pillar-card :global(.pillar-svg-4 .illus-chopstick-rig) {
+    transform-origin: 82% 65%;
+  }
+
+  .pillar-card :global(.pillar-svg-4 .illus-noodle) {
+    transform-origin: 50% 2%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pillar-card:hover :global(.pillar-illustration) {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    /* =====================================================================
+       1: Pizza acercándose a la boca + Pajita moviéndose en el vaso
+       ===================================================================== */
+    .pillar-card:hover :global(.pillar-svg-1 .illus-pizza-arms) {
+      animation: pizza-bring-to-mouth 2.1s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-1 .illus-head) {
+      animation: head-lean-to-pizza 2.1s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-1 .illus-mouth) {
+      animation: pizza-mouth-bite 2.1s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-1 .illus-eyes) {
+      animation: illus-blink 2.4s ease-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-1 .illus-straw) {
+      animation: straw-stir-in-cup 1.7s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       2: Fuego moviéndose de forma realista en la sartén
+       ===================================================================== */
+    .pillar-card:hover :global(.pillar-svg-2 .illus-flame-left) {
+      animation: flame-dance-left 0.68s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-2 .illus-flame-right) {
+      animation: flame-dance-right 0.56s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-2 .illus-flame-core) {
+      animation: flame-dance-core 0.44s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-2 .illus-spark-1) {
+      animation: spark-rise 1.1s ease-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-2 .illus-spark-2) {
+      animation: spark-rise 1.1s ease-out 0.52s infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-2 .illus-tongs) {
+      animation: tongs-cook 1.2s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-2 .illus-pan) {
+      animation: pan-sizzle 0.9s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-2 .illus-eyes) {
+      animation: illus-blink 2.5s ease-out 200ms infinite;
+    }
+
+    /* =====================================================================
+       3: Tarta girando sobre sí misma (glaseado desplazándose en cilindro)
+       ===================================================================== */
+    .pillar-card:hover :global(.pillar-svg-3 .illus-frosting-spin) {
+      animation: cake-frosting-rotate 1.65s linear infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-3 .illus-spatula-hand) {
+      animation: spatula-smooth 1.1s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-3 .illus-turntable-thumb) {
+      animation: thumb-spin-plate 0.82s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-3 .illus-eyes) {
+      animation: illus-blink 2.6s ease-out infinite;
+    }
+
+    /* =====================================================================
+       4: Fideos moviéndose y acercándose a la boca con el palillo
+       ===================================================================== */
+    .pillar-card:hover :global(.pillar-svg-4 .illus-chopstick-rig) {
+      animation: chopsticks-to-mouth 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-4 .illus-noodle-1) {
+      animation: noodle-sway-1 0.95s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-4 .illus-noodle-2) {
+      animation: noodle-sway-2 1.05s ease-in-out 0.14s infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-4 .illus-noodle-3) {
+      animation: noodle-sway-3 0.9s ease-in-out 0.26s infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-4 .illus-head) {
+      animation: head-meet-noodles 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-4 .illus-mouth) {
+      animation: mouth-slurp 2.2s ease-in-out infinite;
+    }
+
+    .pillar-card:hover :global(.pillar-svg-4 .illus-eyes) {
+      animation: illus-blink 2.3s ease-out 150ms infinite;
+    }
+  }
+
+  /* --- Keyframes Card 1: Pizza & Straw --- */
+  @keyframes pizza-bring-to-mouth {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    40%, 58% {
+      transform: translate(34px, -46px) rotate(-2.5deg);
+    }
+    49% {
+      transform: translate(37px, -50px) rotate(-3deg);
+    }
+  }
+
+  @keyframes head-lean-to-pizza {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    40%, 58% {
+      transform: translate(-14px, 18px) rotate(-6deg);
+    }
+    49% {
+      transform: translate(-16px, 21px) rotate(-7deg);
+    }
+  }
+
+  @keyframes pizza-mouth-bite {
+    0%, 25%, 75%, 100% {
+      transform: scale(1);
+    }
+    38% {
+      transform: scale(1.12, 1.24) translate(-2px, 2px);
+    }
+    50% {
+      transform: scale(0.94, 0.88);
+    }
+    60% {
+      transform: scale(1.06, 1.14);
+    }
+  }
+
+  @keyframes straw-stir-in-cup {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    28% {
+      transform: translate(-6px, 5px) rotate(-8deg);
+    }
+    65% {
+      transform: translate(8px, -6px) rotate(9deg);
+    }
+  }
+
+  /* --- Keyframes Card 2: Pan Flames --- */
+  @keyframes flame-dance-left {
+    0%, 100% {
+      transform: scale(1, 1) skewX(0deg);
+    }
+    25% {
+      transform: scale(0.95, 1.13) skewX(-6deg);
+    }
+    55% {
+      transform: scale(1.05, 0.9) skewX(5deg);
+    }
+    80% {
+      transform: scale(0.97, 1.09) skewX(-3deg);
+    }
+  }
+
+  @keyframes flame-dance-right {
+    0%, 100% {
+      transform: scale(1, 1) skewX(0deg);
+    }
+    30% {
+      transform: scale(1.04, 0.88) skewX(7deg);
+    }
+    65% {
+      transform: scale(0.94, 1.15) skewX(-7deg);
+    }
+  }
+
+  @keyframes flame-dance-core {
+    0%, 100% {
+      transform: scale(1, 1) skewX(0deg);
+    }
+    40% {
+      transform: scale(0.88, 1.22) skewX(9deg);
+    }
+    75% {
+      transform: scale(1.08, 0.84) skewX(-8deg);
+    }
+  }
+
+  @keyframes spark-rise {
+    0% {
+      opacity: 0;
+      transform: translate(0, 14px) scale(0.6);
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-8px, -44px) scale(0.25);
+    }
+  }
+
+  @keyframes tongs-cook {
+    0%, 100% {
+      transform: rotate(0deg) translateY(0);
+    }
+    50% {
+      transform: rotate(-3deg) translateY(-4px);
+    }
+  }
+
+  @keyframes pan-sizzle {
+    0%, 100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(2px, -3px);
+    }
+  }
+
+  /* --- Keyframes Card 3: Spinning Cake --- */
+  @keyframes cake-frosting-rotate {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(242px);
+    }
+  }
+
+  @keyframes spatula-smooth {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(4px, -3px) rotate(-1.2deg);
+    }
+  }
+
+  @keyframes thumb-spin-plate {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-7px);
+    }
+  }
+
+  /* --- Keyframes Card 4: Noodles & Chopsticks --- */
+  @keyframes chopsticks-to-mouth {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    40%, 62% {
+      transform: translate(-6px, -24px) rotate(2.6deg);
+    }
+    51% {
+      transform: translate(-8px, -27px) rotate(3deg);
+    }
+  }
+
+  @keyframes noodle-sway-1 {
+    0%, 100% {
+      transform: rotate(0deg) skewX(0deg);
+    }
+    50% {
+      transform: rotate(5.5deg) skewX(3deg);
+    }
+  }
+
+  @keyframes noodle-sway-2 {
+    0%, 100% {
+      transform: rotate(-2deg) skewX(-1deg);
+    }
+    50% {
+      transform: rotate(4.5deg) skewX(3.5deg);
+    }
+  }
+
+  @keyframes noodle-sway-3 {
+    0%, 100% {
+      transform: rotate(2deg) skewX(1deg);
+    }
+    50% {
+      transform: rotate(-5deg) skewX(-3deg);
+    }
+  }
+
+  @keyframes head-meet-noodles {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    40%, 62% {
+      transform: translateY(11px) rotate(-2deg);
+    }
+  }
+
+  @keyframes mouth-slurp {
+    0%, 28%, 76%, 100% {
+      transform: scale(1);
+    }
+    45%, 58% {
+      transform: scale(0.88, 1.55) translateY(2px);
+    }
+  }
+
+  @keyframes illus-blink {
+    0%, 44%, 52%, 100% {
+      transform: scaleY(1);
+    }
+    48% {
+      transform: scaleY(0.15);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pillar-card :global(.pillar-illustration),
+    .pillar-card :global(.illus-head),
+    .pillar-card :global(.illus-eyes),
+    .pillar-card :global(.illus-mouth),
+    .pillar-card :global(.illus-pizza-arms),
+    .pillar-card :global(.illus-straw),
+    .pillar-card :global(.illus-flame),
+    .pillar-card :global(.illus-spark),
+    .pillar-card :global(.illus-tongs),
+    .pillar-card :global(.illus-pan),
+    .pillar-card :global(.illus-frosting-spin),
+    .pillar-card :global(.illus-spatula-hand),
+    .pillar-card :global(.illus-turntable-thumb),
+    .pillar-card :global(.illus-chopstick-rig),
+    .pillar-card :global(.illus-noodle) {
+      transition: none;
+      animation: none;
+    }
+
+    .pillar-card:hover :global(.pillar-illustration) {
+      transform: none;
+    }
+  }
+</style>
